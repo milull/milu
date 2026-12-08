@@ -1,11 +1,13 @@
-name: son.zhiaon.top 跳转 Egern
 description: 使 son.zhiaon.top 安装模块时直接跳转 Egern
 open_url: https://son.zhiaon.top/
-body_rewrites:
-- response_regex:
-    match: "^https?://son\\.zhiaon\\.top/"
-    find: "surge:///install-module\\?url="
-    replace: "egern:///modules/new?url="
+dns: {}
+rewrites:
+- match: ^https?:\/\/son\.zhiaon\.top\/
+  actions:
+  - response_body:
+      regex: surge:\/\/\/install-module\?url=
+      replacement: egern:///modules/new?url=
 mitm:
   hostnames:
-  - son.zhiaon.top
+    includes:
+    - son.zhiaon.top
