@@ -4,10 +4,10 @@ dns: {}
 rewrites:
 - match: ^https?:\/\/son\.zhiaon\.top\/
   actions:
-  - response_body:
+- response_body:
       regex: surge:\/\/\/install-module\?url=
       replacement: egern:///modules/new?url=
 mitm:
   hostnames:
     includes:
-    - son.zhiaon.top
+- son.zhiaon.top
